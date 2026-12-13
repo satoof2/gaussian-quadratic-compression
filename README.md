@@ -1,5 +1,7 @@
 # Dimension-free spectral approximation of Gaussian quadratic forms
 
+**English** · [日本語](README.ja.md)
+
 **Research draft · Lean 4 proofs · reproducible numerical experiments**
 
 How many independent weighted chi-square terms suffice to approximate a Gaussian quadratic form, uniformly over all dimensions? For the approximation class below, the answer is **logarithmically many in the inverse absolute error** in the worst case.

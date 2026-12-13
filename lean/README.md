@@ -1,5 +1,7 @@
 # Checking the proofs
 
+**English** · [日本語](README.ja.md)
+
 Start with [Spectral.logBudget](Spectral/Complexity.lean) for the worst-case result and [Spectral.Sufficient](Spectral/Model.lean) for its quantifiers. A budget must work in every positive dimension. For each input, one rule must cover every threshold in the chosen metric. In the projection metric this covers every direction as well.
 
 ## Reproduce the check
