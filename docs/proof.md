@@ -103,7 +103,7 @@ Add the low-frequency bound and divide by $\pi$. Since $r\ge8$, the coefficient 
 
 ## 3. Existence of a small rule
 
-Keep the input if it has at most $k$ distinct atoms, aggregating ties. Otherwise take the monic degree-$k$ orthogonal polynomial for the input counting measure. The moment Gram matrix is positive definite by root counting. The polynomial has $k$ simple roots inside the extreme support points, since otherwise multiplying by the polynomial of its interior sign changes contradicts orthogonality. Integrate the Lagrange cardinal polynomials at the roots to get weights. Division by the orthogonal polynomial proves exactness through degree $2k-1$. Applying exactness to each squared cardinal polynomial proves positivity. This gives Claim A with $q=k$ for $k\ge 2$. For $k=1$ the stated error bound follows from the fact that a CDF distance is at most one.
+Keep the input if it has at most $k$ distinct atoms, aggregating ties. Otherwise take the monic orthogonal polynomial of degree $k$ for the input counting measure. The moment Gram matrix is positive definite by root counting. The polynomial has $k$ simple roots inside the extreme support points, since otherwise multiplying by the polynomial of its interior sign changes contradicts orthogonality. Integrate the Lagrange cardinal polynomials at the roots to get weights. Division by the orthogonal polynomial proves exactness through degree $2k-1$. Applying exactness to each squared cardinal polynomial proves positivity. This gives Claim A with $q=k$ for $k\ge 2$. For $k=1$ the stated error bound follows from the fact that a CDF distance is at most one.
 
 ## 4. Lower bound against every admissible approximation
 
@@ -123,7 +123,7 @@ $$
 \sum_i P(u_i)^2\le24k\,16^k d B_0^{n/2}.
 $$
 
-The order-$k$ forward difference equals $k!(H/k)^k$. Its coefficients have absolute sum $2^k$, hence $\max_i|P(u_i)|\ge(H/(2e))^k$. Combining the last two inequalities proves Claim B.
+The forward difference of order $k$ equals $k!(H/k)^k$. Its coefficients have absolute sum $2^k$, hence $\max_i|P(u_i)|\ge(H/(2e))^k$. Combining the last two inequalities proves Claim B.
 
 ## 5. Worst-case order
 
