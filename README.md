@@ -1,10 +1,10 @@
 # Dimension-free spectral approximation of Gaussian quadratic forms
 
-**Research draft · informal proofs · reproducible numerical experiments**
+**Research draft · Lean 4 proofs · reproducible numerical experiments**
 
-How many independent weighted chi-square terms suffice to approximate a Gaussian quadratic form, uniformly over all dimensions? For the approximation class below, our proposed answer is **logarithmically many in the inverse absolute error** in the worst case.
+How many independent weighted chi-square terms suffice to approximate a Gaussian quadratic form, uniformly over all dimensions? For the approximation class below, the answer is **logarithmically many in the inverse absolute error** in the worst case.
 
-[Proof draft](docs/proof.md) · [Benchmark script](benchmarks/run.py) · [Reference results](benchmarks/reference.csv)
+[Lean proofs and verification](lean/README.md) · [Proof draft](docs/proof.md) · [Benchmark script](benchmarks/run.py) · [Reference results](benchmarks/reference.csv)
 
 ## Problem
 
@@ -19,11 +19,17 @@ Each node lies in $[1,\kappa]$. The degrees of freedom are positive real numbers
 
 ## Main claims
 
-1. If the weighted power sums match the original eigenvalue sums through degree $2q-2$, including degree zero, then every linear projection of the pair has CDF error bounded by $3(5/4)^{-q/8}$. This also bounds the lower-rectangle CDF error. The constants are independent of dimension, eigenvalue spacing and spectral ratio.
-2. A positive Gaussian quadrature rule with at most $k$ nodes achieves this bound with $q=k$. The construction uses the full eigenvalue counting measure and does not require preserving either endpoint.
+1. For an integer $q\ge 2$, if the weighted power sums match the original eigenvalue sums through degree $2q-2$, including degree zero, then every linear projection of the pair has CDF error bounded by $3(5/4)^{-q/8}$. This also bounds the lower-rectangle CDF error. The constants are independent of dimension, eigenvalue spacing and spectral ratio.
+2. A positive Gaussian quadrature rule with at most $k$ nodes achieves this bound with $q=k$ for $k\ge 2$. For $k=1$ the same error bound follows from the trivial bound of one. The construction uses the full eigenvalue counting measure and does not require preserving either endpoint.
 3. For fixed $\kappa>1$, there are inputs with $k+1$ eigenvalues for which **every** admissible $k$-term rule incurs at least exponentially small error, already in the marginal CDF of $Q$. Together the bounds give worst-case budget $\Theta_\kappa(\log(1/\varepsilon))$ as $\varepsilon\downarrow0$.
 
-The claims concern absolute probability error. Relative accuracy in rare tails, eigensolver cost and floating-point stability require separate analysis. The input counts each eigenvalue once per multiplicity. Arbitrary positive input masses fall outside this statement. The proofs are open to review and no priority claim is made.
+The claims concern absolute probability error. Relative accuracy in rare tails, eigensolver cost and floating-point stability require separate analysis. The input counts each eigenvalue once per multiplicity. Arbitrary positive input masses fall outside this statement. No priority claim is made.
+
+## Formal verification
+
+[The main theorem](lean/Spectral/Complexity.lean) gives the two-sided bound for both metrics when $0<\varepsilon\le e^{-1}$. [The matrix reduction](lean/Spectral/MatrixModel.lean) proves that the matrix and spectral formulations have the same minimum budget.
+
+With Elan and Python 3 installed, run `cd lean`, `lake exe cache get` and `python3 verify.py`. The [verification guide](lean/README.md) maps the proof sections to Lean declarations and explains the axiom check. The numerical experiments below are separate from the formal guarantees.
 
 ## Numerical check
 

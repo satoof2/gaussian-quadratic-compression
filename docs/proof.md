@@ -1,6 +1,6 @@
 # Proof draft
 
-This is a research draft. The proofs have not been formally verified.
+This draft explains the mathematical argument. The [Lean verification guide](../lean/README.md) links each section to the corresponding formal results and documents alternative proofs.
 
 ## 1. Model and distances
 
@@ -103,7 +103,7 @@ Add the low-frequency bound and divide by $\pi$. Since $r\ge8$, the coefficient 
 
 ## 3. Existence of a small rule
 
-Keep the input if it has at most $k$ distinct atoms, aggregating ties. Otherwise take the monic degree-$k$ orthogonal polynomial for the input counting measure. The moment Gram matrix is positive definite by root counting. The polynomial has $k$ simple roots inside the extreme support points, since otherwise multiplying by the polynomial of its interior sign changes contradicts orthogonality. Integrate the Lagrange cardinal polynomials at the roots to get weights. Division by the orthogonal polynomial proves exactness through degree $2k-1$. Applying exactness to each squared cardinal polynomial proves positivity. This gives Claim A with $q=k$.
+Keep the input if it has at most $k$ distinct atoms, aggregating ties. Otherwise take the monic degree-$k$ orthogonal polynomial for the input counting measure. The moment Gram matrix is positive definite by root counting. The polynomial has $k$ simple roots inside the extreme support points, since otherwise multiplying by the polynomial of its interior sign changes contradicts orthogonality. Integrate the Lagrange cardinal polynomials at the roots to get weights. Division by the orthogonal polynomial proves exactness through degree $2k-1$. Applying exactness to each squared cardinal polynomial proves positivity. This gives Claim A with $q=k$ for $k\ge 2$. For $k=1$ the stated error bound follows from the fact that a CDF distance is at most one.
 
 ## 4. Lower bound against every admissible approximation
 
